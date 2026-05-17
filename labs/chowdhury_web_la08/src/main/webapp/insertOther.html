@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Title Nav Using Flexbox</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style/insertArea.css" rel="stylesheet" type="text/css" />
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+    </style>
+    <link rel="shortcut icon" href="icons/favicon.ico">
+</head>
+
+<body>
+
+    <div id="content">
+        <h2>Modify This Page to Insert into your "Other" DB Table</h2>
+        <div class="insertArea">
+            <table>
+                <tr>
+                    <td>Concert Title</td>
+                    <td><input type="text" id="concertTitle" /></td>
+                    <td id="concertTitleError" class="error"></td>
+                </tr>
+                <tr>
+                    <td>City Name</td>
+                    <td><input type="text" id="cityName" /></td>
+                    <td id="cityNameError" class="error"></td>
+                </tr>
+                <tr>
+                    <td>Web User ID</td>
+                    <td><input type="text" id="webUserId" /></td>
+                    <td id="webUserIdError" class="error"></td>
+                </tr>
+            </table>
+            <button onclick="insertSave()">Save</button>
+            <span id="recordError" class="error"></span>
+        </div>
+    </div>
+
+    <script src="js/reusable/ajax.js"></script>
+
+    <script>
+        function insertSave() {
+            console.log("insertSave was called");
+
+            var userInputObj = {
+                "concert_title": document.getElementById("concertTitle").value,
+                "city_name": document.getElementById("cityName").value,
+                "web_user_id": document.getElementById("webUserId").value
+            };
+            console.log(userInputObj);
+
+            var inputData = encodeURI(JSON.stringify(userInputObj));
+            var url = "concert/insert?jsonData=" + inputData;
+            ajax(url, insertAPISuccess, document.getElementById("recordError"));
+
+            function insertAPISuccess(jsObj) {
+                console.log("here is JSON object (holds error messages).");
+                console.log(jsObj);
+
+                document.getElementById("concertTitleError").innerHTML = jsObj.concert_title;
+                document.getElementById("cityNameError").innerHTML = jsObj.city_name;
+                document.getElementById("webUserIdError").innerHTML = jsObj.web_user_id;
+
+                if (jsObj.errorMsg.length === 0) {
+                    jsObj.errorMsg = "Record successfully inserted !!!";
+                }
+                document.getElementById("recordError").innerHTML = jsObj.errorMsg;
+            }
+        }
+    </script>
+
+</body>
+</html>

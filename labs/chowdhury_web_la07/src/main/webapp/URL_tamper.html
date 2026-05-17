@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <style>
+            body {
+                background-color: beige;
+                font-family: sans-serif;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div>
+
+            <h4>Enter the name of the API You want To call</h4>
+            <input id="api" size="80" value="webUser/getById?userId=">
+
+            <h4>Enter any URL parameters for the API</h4>
+
+            <textarea id="URL_params" rows="1" cols="75">
+2
+            </textarea>
+
+            <br />
+            <br />
+            <button onclick="launchAPI()">Launch API</button>
+
+            <script>
+                function launchAPI() {
+                    var api = document.getElementById("api").value;
+                    api = api.trim();
+
+                    var URL_params = document.getElementById("URL_params").value;
+                    URL_params = URL_params.trim();
+
+                    // fixed 3/14/24 should be encodeURI, not encodeURIComponent... 
+                    var url = api + encodeURI(URL_params);
+
+                    window.open(url, "_blank");
+                }
+            </script>
+
+        </div>
+    </body>
+
+</html>

@@ -1,0 +1,38 @@
+
+
+.home #landing {
+    display: flex;
+    flex-direction: column;
+}
+
+.home #landing h3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home #homeTitle {
+    font-size: 4em;
+    white-space: nowrap;
+    display: block;
+    line-height: 0.5;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .home #homeTitle {
+        margin-top: 100px; /*Push home title further down since nav bar becomes column and height bigger*/
+        font-size: 2.5rem; /*Make the font smaller on mobile devices*/
+    }
+}
+
+.home #homeLogoContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home #homeLogo {
+    width: 35%;
+}

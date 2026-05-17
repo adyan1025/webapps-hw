@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+
+<head>
+    <title>TODO supply a title</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: beige;
+            font-family: sans-serif;
+            line-height: 1.75rem;
+            padding: 1rem;
+        }
+
+        h3 {
+            margin-top: 2rem;
+            margin-bottom: 0rem;
+        }
+
+        ul {
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h2>Test Misc API</h2>
+        <p>
+            This is a slight improvement upon the URL tamper web page. The UI to get
+            the user criteria is more refined, but it still opens up the raw JSON in
+            a new tab (found or not found).
+        </p>
+        <p>
+            Enter Minimum Membership Fee: <input id="minMemberFee" value="10.00" />
+            Enter Maximum Birthday: <input id="maxBirthday" value="12/31/1999" />
+            <button onclick="findMisc()">Find</button>
+        </p>
+
+        <h3>Test Values:</h3>
+        <ul>
+            <li>
+                Values that will return a found record:
+                minMemberFee = <b>10.00</b>, maxBirthday = <b>12/31/1999</b>
+                (these are prefilled in the inputs above)
+            </li>
+            <li>
+                Values that will return a "not found" message:
+                minMemberFee = <b>99999.00</b>, maxBirthday = <b>01/01/1900</b>
+            </li>
+        </ul>
+
+        <script>
+            function findMisc() {
+
+                var minMemberFee = document.getElementById("minMemberFee").value;
+                var maxBirthday = document.getElementById("maxBirthday").value;
+                var url = "webUser/getMisc?minMemberFee=" + encodeURI(minMemberFee) + "&maxBirthday=" + encodeURI(maxBirthday);
+                window.open(url, "_blank");
+
+            }; // findMisc
+
+        </script>
+
+    </div>
+</body>
+
+</html>

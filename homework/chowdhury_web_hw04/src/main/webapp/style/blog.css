@@ -1,0 +1,15 @@
+.blog h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+}
+
+.blog .section {
+    background-color: black;
+    padding: 3%;
+    border: white  0.1rem solid;
+    border-radius: 3%;
+    gap: 5%;
+    color: white;
+}

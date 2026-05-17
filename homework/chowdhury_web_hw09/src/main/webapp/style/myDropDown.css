@@ -1,0 +1,24 @@
+#titleNav {
+    width: 100%;
+    left: 0;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between; /* push title and nav to opposite ends */
+    height: auto;
+    position: fixed; /* header stays visible on scroll */
+    top: 0;
+    padding: 0.5rem 5%;
+    background-color: #161B22;
+    white-space: nowrap; /* prevent wrapping in header */
+    text-decoration: none;
+}
+
+.dropDown {
+    color: white;
+    text-decoration: none;
+}
+
+.dropDown a {
+    text-decoration: none;
+    color: inherit;
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Use this type of comment within HTML -->
+    <title>[Title of YOUR web site]</title>
+
+    <link rel="shortcut icon" href="icons/more_icons/heart.png">
+
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+        div {
+            padding:0.5rem;
+            margin:0.5rem;
+        }
+
+        /*
+        
+        The browser treats the vertical alignment of images differently 
+        than text so you may need to add some styling to your icons.
+
+        We learned "position:relative" primarily as a container for 
+        an absolutely positioned child (e.g., for our drop down menus).
+
+        But, "position relative" (see below) also lets you "jog" an 
+        element (a little up/down or left/right) so you can force better
+        alignment. 
+
+        Whereas my styling (below) applies to all images, you should be 
+        more specific with your styling, e.g., apply it only to images 
+        that are inside of "th" tags that are inside of a .clickSort class.  
+        So, the CSS selector might be:
+
+          .clickSort th img {...}
+
+        */
+        img {
+            position:relative;
+            top:0.25rem; /* move the icons down a bit */
+            height: 1.25rem; /* make all the icons the same height */
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <div style="background-color:beige">
+        <p>See dark icons on a light background.</p>
+        blackDownSort: <img src="icons/dark/blackDownSort.png" /> <br/>
+        insert: <img src="icons/dark/blackInsert.png" /> <br/>
+        view: <img src="icons/dark/blackView.png" /> <br/>
+        update: <img src="icons/dark/blackUpdate.png" /> <br/>
+        delete: <img src="icons/dark/blackDelete.png" /> <br/>
+    </div>
+
+    <div style="background-color:black; color:white">
+        <p>See light icons on a dark background.</p>
+        whiteSortDown: <img src="icons/light/whiteDownSort.png" /> <br/>
+        insert: <img src="icons/light/whiteInsert.png" /> <br/>
+        view: <img src="icons/light/whiteView.png" /> <br/>
+        update: <img src="icons/light/whiteUpdate.png" /> <br/>
+        delete: <img src="icons/light/whiteDelete.png" /> <br/>
+    </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- External style sheet referenced here -->
+    <link rel="stylesheet" href="style.css">
+    
+    <title>Concertboxd</title>
+</head>
+<body>
+    <!-- Stays at the top of the screen always -->
+    <header id="titleNav">
+        <h1 id="title">Concert<span class="boxd">boxd</span>.</h1>
+        <nav id="nav">
+            <ul>
+                <li><a href="">Home</a></li>
+                <li><a href="">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="content">
+        <!-- Landing area is the main part, where as everything else will be in other pages or cleaned up.-->
+        <div id="landing"> 
+            <h1 id="homeTitle">Concert<span class="boxd">boxd</span>.</h1>
+            <div id="homeLogoContainer">
+                <image src="pics/concert.png" id="homeLogo"></image>
+            </div>
+            <h2>Log past shows, plan future ones, and tag your concert crew.</h2>
+        </div>
+
+        <h2>Blog</h2>
+        <h3>Proposed Database Table: Concerts</h3>
+        <ul>
+            <li>
+                concert_id  
+                (Field Type: INTEGER, PRIMARY KEY, AUTO_INCREMENT, NOT NULL)
+            </li>
+            <li>
+                concert_title  
+                (Field Type: VARCHAR(150), UNIQUE, NOT NULL)
+            </li>
+            <li>
+                image_url  
+                (Field Type: VARCHAR(255), NOT NULL)
+            </li>
+            <li>
+                ticket_price  
+                (Field Type: DECIMAL(8, 2) NULLABLE)
+            </li>
+            <li>
+                user_rating
+                (Field Type: INTEGER, NULLABLE)
+            </li>
+            <li>
+                event_day
+                (Field Type: DATE, NULLABLE)
+            </li>
+            <li>
+                city_name
+                (Field Type: VARCHAR(80), NOT NULL)
+            </li>
+            <li>
+                attendance
+                (Field Type: VARCHAR(20), NOT NULL)
+            </li>
+            <li>
+                review
+                (Field Type: VARCHAR(500), NULLABLE)
+            </li>
+            <li>
+                web_user_id  
+                (Field Type: INTEGER, NOT NULL, FOREIGN KEY REFERENCES Web_User(web_user_id))
+            </li>
+        </ul>
+        
+        <!-- Basic server page -->
+        <h3>Server Page</h3>
+        <p><a href="recipe-map" class="server">Link to Server Page</a></p>
+
+        <!-- Personal thoughts -->
+        <h3>My Database Experience</h3>
+        <p>I've previously used Postgresql for personal projects. I tend to use relational databases than compared to something like MongoDB. I've also used MySQL as well. At my internship, I work with something called SAP HANA Cloud which uses SQL on the backend but organizes certain information differently.</p>
+        <p>The module was easier once having done the lab. I sometimes have an issue wrapping my head around join statements but I think this gave me better intuition for it. I didn't have anything particularly difficult with the assignment, just making sure that I completed all the requirements. Click <a target="_blank" href="chowdhury_database.pdf">here</a></p>
+        <h3>My Web Development Experience</h3>
+        <p>It's been 4 years since I've been developing webapps. I created personal apps in my free time or in hackathons. Last summer I joined a non-profit Develop for Good that supports other organizations and young developers. Currently I intern at SAP building an internal full-stack application. Previously I've used Spring for backend but have since moved onto Node.js. For frontend, I love using React.js and sometimes Tailwind for styling.</p>
+        <h3>HW 1 Home Page</h3>
+        <p>The module was fairly straightforward. Of course the HTML part was not difficult but rather the CSS became the biggest annoyance. Trying to track why there is a certain gap or how I want my page to look like was frustrating. I spent all-around 2 days revising it. I want to have a clean UI with a font similar to what Apple and Google uses. I came up with the idea for Recipeboxd, mimicing Letterboxd that lets you log and rate the movies you watched. Recipeboxd only allows you to submit recipes you have personally made, and you can rate other people's dishes that they have made; so in that regard it makes Recipeboxd different from Letterboxd.</p>
+    
+    </div>
+
+    <!-- Always stick to the bottom -->
+    <footer id="footer">
+        Adyan Chowdhury
+    </footer>
+</body>
+</html>

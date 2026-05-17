@@ -1,0 +1,36 @@
+.insertArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.insertArea div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    background-color: #161B22;
+    width: fit-content;
+    padding: 1.5em;
+    border-radius: 1.5em;
+    border-color: white;
+    border: white solid 3px;   
+}
+
+.insertArea input {
+    margin: 5px;
+    padding: 8px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.insertArea button {
+    padding: 0.5em 1.5em ;
+    background-color: #d7d5dc;
+    color: rgb(0, 0, 0);
+    border: none;
+    border-radius: 0.5em;
+    cursor: pointer;
+    margin: 1.5em;
+}

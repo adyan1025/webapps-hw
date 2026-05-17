@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <!-- Use this type of comment within HTML -->
+    <title>[Title of YOUR web site]</title>
+
+    <link href="style/commonStyle.css" rel="stylesheet" type="text/css" />
+    <link href="style/darkTitleStyle.css" rel="stylesheet" type="text/css" />
+    <link href="style/clickSort.css" rel="stylesheet" type="text/css" />
+    <link href="style/find.css" rel="stylesheet" type="text/css" />
+    <link href="style/dropDown.css" rel="stylesheet" type="text/css" />
+
+    <link rel="shortcut icon" href="icons/favicon.ico">
+
+
+    <!-- You need these two CDNs to use react, their version numbers must match -->
+    <!-- changed version on 10-20-2022 from 16.3.1 to 18 for react and react-dom -->
+    <script src='https://unpkg.com/react@18/umd/react.production.min.js'></script>
+    <script src='https://unpkg.com/react-dom@18/umd/react-dom.production.min.js'></script>
+
+    <!-- This next CDN lets you use JSX (looks like HTML tags in JS) -->
+    <script src='https://unpkg.com/babel-standalone@6.26.0/babel.js'></script>
+
+    <!-- This lets you use React Routing -->
+    <script src='https://unpkg.com/react-router-dom@5.0.0/umd/react-router-dom.min.js'></script>
+
+</head>
+
+<body>
+
+    <div id='root'></div>
+
+    <!-- JS reusable -->
+    <script src="_js_reusable/ajax_alt.js"></script>
+    <script src="_js_reusable/ajax.js"></script>
+    <script src="_js_reusable/dropDownFW.js"></script>
+
+    <!-- JS content generating -->
+    <script src="_js_CGF/findActivity.js"></script>
+
+    <!--React reusable -->
+    <script type="text/babel" src="_React_reusable/ConvertEle.js"></script>
+
+    <!-- React CGF -->
+    <!--script type="text/babel" src="ShowR/js/React/FindActivityReact.js"></script-->
+    <script type="text/babel" src="_React_CGF/FindActivityReact.js"></script>
+    <script type="text/babel" src="_React_CGF/Home.js"></script>
+    <script type="text/babel" src="_React_CGF/UserTable.js"></script>
+
+    <script type="text/babel">
+
+        "use strict";
+
+        dropDownFW({
+            dropHeaderStyle: "dropHeader",
+            dropContentStyle: "dropContent",
+            showStyle: "show",
+            hideStyle: "hide"
+        });
+
+        const Link = ReactRouterDOM.Link;
+        const Route = ReactRouterDOM.Route;
+
+        const App = () => (
+            <ReactRouterDOM.HashRouter>
+
+                <div id="titleNav">
+
+                    <div id="pageTitle">
+                        Website Title
+                    </div>
+
+                    <div id="nav">
+                        <div className="dropDown">
+                            <Link to="/"><img title="Home" src="icons/dark/home_icon_H24.png" alt="Home" /></Link>
+                        </div>
+                        <div className="dropDown">
+                            <img className="dropHeader" title="Search" src="icons/dark/search_dd_icon_H24.png" alt="Search" />
+                            <div className="dropContent">
+                                <a href="webUser/getAll" target="_blank">List Users API</a><br />
+                                <Link to="/listUsers">List Users (UI)</Link> <br />
+                                <a href="URL_tamper.html" target="_blank">URL Tamper</a><br />
+                                <Link to="/userFindJS">Find User (JS)</Link> <br />
+                                <Link to="/userFindR">Find User (React)</Link> <br />
+                                <a href="Test_Misc_API.html" target="_blank">Test Misc API</a><br />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="content">
+                    <Route path="/" exact component={Home} />
+                    <Route path="/listUsers" component={UserTable} />
+                    <Route path="/userFindJS" component={ () => <ConvertEle ele={findActivity()} />  } />
+                    <Route path="/userFindR" component={FindActivityReact} />
+                </div>
+
+                <div id="footer">
+                    Adyan Chowdhury
+                </div>
+
+            </ReactRouterDOM.HashRouter>
+        );
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+
+    </script>
+</body>
+
+</html>

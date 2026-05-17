@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h2>Associative Array: Open Up Chrome's Console</h2>
+        <p>
+            We can use a JavaScript associative array as a hash table that stores 
+            key/value pairs.
+        </p>
+        <script>
+            
+            // Declare and instantiate an empty array
+            var assoc = [];
+
+       
+            // put in two key/value pairs
+            assoc['A123'] = "wrench";
+            assoc['B456'] = "hammer";
+
+            // extract value using key (twice)
+            console.log("part number A123 is " + assoc['A123']); // prints wrench
+            console.log("part number B456 is " + assoc['B456']); // prints hammer
+            
+            // what happens when key is not in the array
+            console.log("part number C789 is " + assoc['C789']); // prints undefined
+            
+            if (!assoc['C789']) {
+                console.log("C789 is not a key in the hash table");
+            }
+            
+            //console.log("assoc1 is "+assoc[1]); // prints undefined
+
+
+            var serving = [];
+            serving['Pasta'] = 'Andrew';
+            serving['Biriyani'] = 'Barry';
+            serving['Ramen'] = 'Charles';
+            serving['Sushi'] = 'Devlyn';
+            serving['Burger'] = 'Eisen';
+
+            for (let meal in serving) {
+                console.log(meal + ' is served to ' + serving[meal]);
+            }
+
+            if (!serving['Nutella']) {
+                console.log('Nutella is not a key in the hash table.')
+            }
+            
+        </script>
+    </body>
+</html>
